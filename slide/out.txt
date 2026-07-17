@@ -1,0 +1,633 @@
+Modul VI. Lesson 5
+
+Shared Preferences and Clean Architecture
+
+Nasibali Abdiyev. Flutter Development
+Repeat the previous lesson
+
+· File and Directory
+· Path Provider
+· Storage System
+· Note App
+Plan
+
+· Shared Preferences
+· CRUD
+· SharedPreferencesAsync
+· SharedPreferencesWithCache
+· Flutter Clean Architecture
+· Example
+shared_preferences
+
+· shared_preferences - bu Flutter ilovalarida kichik hajmdagi ma'lumotlarni
+
+   qurilmaning xotirasida saqlash imkonini beruvchi kutubxona.
+
+· Bu kutubxona key-value juftliklarini saqlash uchun mo'ljallangan bo'lib, iOS
+
+   (macOS) qurilmalarda NSUserDefaults va Android qurilmalarda
+   SharedPreferences tizimidan foydalanadi.
+When and Where is it Used?
+
+· Shared preferences plagini asosan quyidagi hollarda ishlatiladi:
+  · Foydalanuvchi sozlamalarini saqlash
+  · Ilovaning holatini saqlash
+  · Kichik hajmdagi ma'lumotlarni (login ma'lumotlari, til, mavzu) saqlash
+  · Cache ma'lumotlarini saqlash
+  · Ilova birinchi marta ishga tushganligini tekshirish
+
+· Ma'lumotlar qurilmaning doimiy xotirasida saqlanadi va ilova qayta ishga
+
+   tushirilganda ham saqlanib qoladi.
+Supported data types
+
+· int: Hisoblagichlar, indekslar yoki oddiy raqamli sozlamalar kabi butun sonli
+
+   qiymatlarni saqlash uchun.
+
+· double: O'lchov birliklari, ballar yoki har qanday o'nlik qiymatlarni saqlash
+
+   uchun foydali bo'lgan suzuvchi nuqtali sonlar uchun.
+
+· bool: Tumblerlar, kalitlar yoki rost/yolg'on qiymatlarni ifodalovchi ikkilik holatlar
+
+   uchun.
+
+· String: Foydalanuvchi nomlari, holat xabarlari yoki har qanday umumiy matnli
+
+   ma'lumotlar kabi matnli ma'lumotlar uchun.
+
+· List<String>: Sevimli elementlar ro'yxatlari, yaqinda qilingan qidiruvlar yoki har
+
+   qanday matnli qiymatlar to'plami kabi satrlar to'plamlari uchun.
+Practice
+
+· Kutubxonadan foydalanish uchun, uni loyihamizga qo'shishimiz kerak:
+
+· Kutubxonaning imkoniyatlaridan foydalanish uchun, bizga SharedPreferences
+
+   turidagi obyekt kerak bo'ladi:
+· Ma'lumot saqlash "set" bilan boshlanuvchi methodlar yordamida amalga
+
+   oshiriladi. Methodlarning umumiy ko'rinishi quyidagicha:
+
+  · Future<bool> setType(String key, Type value)
+· Ma'lumot o'qish "get" bilan boshlanuvchi methodlar yordamida amalga
+
+   oshiriladi.
+
+· Methodlarning umumiy ko'rinishi quyidagicha:
+
+  · Type? getType(String key)
+
+· Ma'lumot o'qishda e'tibor bersangiz, method asinxron emas hamda
+
+   qaytarilayotgan qiymat nullable.
+
+· Ma'lumotlar ichida key ga mos qiymatni o'qishga harakat qiladi, agar u
+
+   mavjud bo'lmasa, null qaytaradi.
+· Ma'lumot o'chirish remove methodi yordamida amalga oshiriladi:
+
+   Future<bool> remove(String key)
+
+· Barcha ma'lumotlarni o'chirishni clear methodi bajaradi:
+Example
+
+· Light va Dark mavzularni boshqarish uchun
+
+   SharedPreferences-dan foydalanadigan dastur.
+
+· Bu dastur quyidagi funksiyalarga ega:
+
+  · Ilova ochilganida oxirgi tanlangan mavzu (Light
+
+      yoki Dark) SharedPreferences-dan o'qib olinadi
+
+  · Foydalanuvchi ElevatedButton orqali mavzuni
+
+      o'zgartirishi mumkin
+
+  · Tanlangan mavzu SharedPreferences-ga saqlanadi
+
+      va ilova qayta ochilganda ham saqlanib qoladi
+
+  · Mavzu o'zgarishi bilan UI elementlari ham
+
+      avtomatik ravishda yangilanadi
+Exercise
+
+· Yangi Flutter loyihasini ochganda, SDK tomonidan taqdim etilgan Counter
+
+   Appda shared_preferences kutubxonasi orqali counterning qiymatini
+   saqlashni amalga oshiring.
+Solution
+
+· https://docs. utter.dev/cookbook/persistence/key-value
+
+fl
+· SharedPreferences ga tegishli boshqa methodlar:
+· SharedPreferences - bu plagin tomonidan taqdim etilgan asl API bo'lib,
+
+   saqlangan ma'lumotlarga sinxron kirish uchun mo'ljallangan.
+
+· U sozlamalarni saqlash uchun mahalliy keshdan foydalanadi, bu esa
+
+   platformadan sozlamalarni oladigan boshlang'ich sozlash chaqiruvidan keyin
+   tez va sinxron o'qish operatsiyalarini amalga oshirish imkonini beradi.
+· Ushbu API dan foydalanish oson va saqlangan ma'lumotlarga darhol kirish
+
+   kerak bo'lgan ko'pgina oddiy holatlarda yaxshi ishlaydi.
+
+· Biroq, bu API da ba'zi cheklovlar mavjud. Mahalliy kesh bir nechta isolyatlar
+
+   bilan ishlashda muammoli bo'lishi mumkin, masalan, fon jarayonlari yoki
+   bildirishnomalardan foydalanganda.
+
+· Bundan tashqari, agar asosiy tizim parametrlari plagin tashqarisida
+
+   o'zgartirilgan bo'lsa, kesh eskirib qolishi mumkin, bu esa nomuvo qlikka olib
+   keladi.
+
+fi
+SharedPreferences vs Async vs WithCache
+
+· 2.3.0 versiyasidan boshlab ushbu kutubxonada foydalanish mumkin bo'lgan
+
+   uchta API mavjud. SharedPreferences - bu kelajakda eskirgan deb e'lon
+   qilinadigan eski API.
+
+· Plaginning yangi foydalanuvchilariga yangi SharedPreferencesAsync yoki
+
+   SharedPreferencesWithCache API laridan foydalanish tavsiya qilinadi.
+
+· SharedPreferences va SharedPreferencesWithCache ikkalasi ham
+
+   parametrlarni saqlash uchun mahalliy keshdan foydalanadi.
+
+· Kerak bo'lganda getter'ni ishlatishdan oldin reload metodini chaqirish orqali
+
+   yuqorida aytib o'tilgan kesh muammosini hal qilish mumkin.
+
+· Agar ko'pgina get chaqiruvlari qayta yuklanishni talab qilsa, buning o'rniga
+
+   SharedPreferencesAsync dan foydalanishni o'ylab ko'ring.
+SharedPreferencesAsync
+
+· SharedPreferencesAsync mahalliy keshdan foydalanmaydi, bu esa barcha
+
+   chaqiruvlarni host platformalari saqlash tizimiga asinxron chaqiruvlarga
+   aylantiradi.
+
+· Bu kamroq samarali bo'lishi mumkin, lekin qaysi jarayon orqali saqlanganidan
+
+   qat'i nazar, mahalliy platformada saqlangan eng so'nggi ma'lumotlarni doimo
+   taqdim etishi kerak.
+Write data
+Read data
+Remove data
+Other methods
+SharedPreferencesWithCache
+Flutter Clean Architecture
+
+· Flutter ilovalarini ishlab chiqishda Clean Architecture (Toza Arxitektura) - bu
+
+   dastur kodini samarali tashkil etish va boshqarish uchun qo'llaniladigan
+   muhim arxitekturaviy pattern hisoblanadi.
+
+· Keling, uning asosiy tamoyillari va afzalliklarini ko'rib chiqamiz.
+
+· Clean Architecture - bu Robert C. Martin (Uncle Bob) tomonidan taklif qilingan
+
+   dasturlash arxitekturasi bo'lib, dastur kodini quyidagi asosiy qatlamlarga
+   ajratadi:
+
+  · Domain
+
+  · Data
+
+  · Presentation
+· Domain qatlami
+   · Biznes mantiqini o'z ichiga oladi
+   · Entities (modellar) va Use Case'larni o'z ichiga oladi
+   · Tashqi qatlamlardan mustaqil ishlaydi
+   · Asosiy biznes qoidalarni belgilaydi
+
+· Data qatlami
+   · Ma'lumotlar bilan ishlashni ta'minlaydi
+   · Repository pattern orqali ma'lumotlarni boshqaradi
+   · API, local storage va boshqa manbalardan ma'lumotlarni olish/saqlashni amalga oshiradi
+
+· Presentation qatlami
+   · UI komponentlarini o'z ichiga oladi
+   · State management va UI logikani boshqaradi
+   · Foydalanuvchi interfeysini shakllantiradi
+Benefits of Clean Architecture
+
+· Kodning tashkiliy tuzilishi
+   · Har bir qatlam aniq vazifaga ega
+   · Kodning strukturasi tushunarli va tartibli
+   · Yangi xususiyatlarni qo'shish oson
+
+· Testing imkoniyati
+   · Alohida qatlamlarni unit test qilish mumkin
+   · Mock obyektlardan foydalanib testlar yozish oson
+   · Test coverage yuqori darajada bo'ladi
+
+· Kengaytirilish imkoniyati
+   · Yangi xususiyatlar qo'shish oson
+   · Mavjud kodni o'zgartirish xavfsiz
+   · Texnik qarzni kamaytiradi
+Clean Architecture Example
+
+· Clean Architecture prinsiplariga asoslangan loyiha
+
+   strukturasi.
+· data/ - Tashqi ma'lumotlar bilan ishlash:
+  · datasources/ - Ma'lumotlar manbai (SharedPreferences)
+  · models/ - Entity modellarining implementatsiyasi
+  · repositories/ - Repository interfacelarining implementatsiyasi
+
+· domain/ - Biznes logika:
+  · entities/ - Asosiy biznes obyektlar
+  · repositories/ - Repository interfacelari
+
+· presentation/ - UI qatlam:
+  · providers/ - State management
+  · pages/ - Ilova sahifalari
+  · widgets/ - Qayta ishlatiluvchi widgetlar
+· User entitysi biznes modelni ifodalaydi va tashqi
+
+   texnologiyalardan mustaqil.
+
+· Clean Architecture'da eng muhim qatlam bo'lgan
+
+   domain qatlamida joylashgan.
+
+· Biznes qoidalarni ifodalaydi: User qanday
+
+   ma'lumotlardan iborat, qaysi maydonlar majburiy,
+   qanday validatsiyalar bo'lishi kerak.
+
+· Boshqa qatlamlarga asos bo'ladi: Data
+
+   qatlamidagi UserModel shu klassga asoslanadi.
+   Repository interfacelari shu klassni ishlatadi. UI
+   qatlam shu klassdan foydalanadi
+
+· Loyiha markazida turadi: Barcha qatlamlar shu
+
+   entity atro da quriladi. O'zgarishlar shu entitydan
+   boshlanadi. Testing shu entitydan boshlanadi
+
+fi
+· UserModel:
+
+  · Clean Architecture prinsiplariga
+
+      muvo q data qatlamida ishlaydi.
+
+  · UserModel User entity klassini
+
+      kengaytiradi va u ma'lumotlar
+      qatlamida (data layer) ishlatiladigan
+      model hisoblanadi
+
+  · Ma'lumotlarni saqlash va o'qish
+
+      uchun xizmat qiladi
+
+  · Domain qatlami bilan data qatlami
+
+      o'rtasidagi mapping vazifasini
+      bajaradi
+
+fi
+· Mahalliy xotirada (local
+
+   storage) foydalanuvchi
+
+   ma'lumotlarini saqlash va uni
+
+   qayta olish uchun xizmat
+
+   qiladi.
+· Clean arxitekturaning domain qatlamidagi repository interfeysi bo'lib,
+
+   foydalanuvchi ma'lumotlari bilan ishlash uchun abstrakt metodlarni belgilaydi.
+   Bu interfeys orqali:
+
+  · Dasturning yuqori qatlamlari (presentation) repository bilan ishlashi mumkin
+
+  · Ma'lumotlar manbai (local yoki remote) implementation qismida yashirinadi
+
+  · Kodning test qilish imkoniyati oshadi
+· UserRepository interfeysining
+
+   amalga oshirilishi
+   (implementation) bo'lib,
+   ma'lumotlar qatlamida (data layer)
+   joylashgan.
+
+· Bu implementatsiya Clean
+
+   arxitekturada data va domain
+   qatlamlarini bog'lovchi vazifasini
+   bajaradi va ma'lumotlar bilan
+   ishlash mantig'ini yashiradi.
+· Ppresentation qatlamida joylashgan
+
+   provider bo'lib, foydalanuvchi
+   ma'lumotlari holatini boshqaradi.
+
+· Bu provider Clean arxitekturada:
+
+  · UI va ma'lumotlar o'rtasidagi
+
+      bog'lanishni ta'minlaydi
+
+  · Holatni boshqarish imkonini beradi
+
+  · Ma'lumotlar o'zgarganda UI
+
+      avtomatik yangilanishini ta'minlaydi
+· Ilovaning asosiy sahifasi
+
+   bo'lib, foydalanuvchi
+   ma'lumotlarini ko'rsatish
+   uchun xizmat qiladi.
+
+· Clean arxitekturada:
+
+  · UI va biznes logikani
+
+      ajratadi
+
+  · Provider orqali
+
+      ma'lumotlarni oladi
+
+  · Holatga qarab dinamik
+
+      UI ni ko'rsatadi
+· Ilovaning asosiy qismi bo'lib,
+
+   barcha dependency injection
+   va UI sozlamalarini o'z ichiga
+   oladi.
+
+· Dependency Injection ni
+
+   Provider orqali ta'minlaydi
+
+· Barcha qatlamlarni (data,
+
+   domain, presentation)
+   bog'laydi
+
+· Umumiy UI dizayn tizimini
+
+   belgilaydi
+
+· Navigatsiya tizimini sozlaydi
+· Ilovaning kirish nuqtasi bo'lib, ilova ishga tushishi uchun zarur sozlamalarni
+
+   amalga oshiradi.
+
+· WidgetsFlutterBinding.ensureInitialized() orqali Flutter frameworki
+
+   initializatsiya qilinadi
+· lib/core: Ilovaning
+
+   universal qismlari -
+   konstantalar, xatolar,
+   temalar va utilitar
+   funksiyalar
+
+· Test papkasi ham
+
+   xuddi shunday
+   strukturaga ega
+   bo'lib, har bir
+   komponent uchun
+   alohida test fayllarini
+   o'z ichiga oladi.
+
+· Bunday tuzilish kodni
+
+   toza, testlanuvchi va
+   kengaytiriluvchi
+   qiladi.
+Summary
+Interview Questions
+
+· shared_preferences qanday kutubxona?
+
+· shared_preferences kutubxonasidan qachon va qanday holatlarda
+
+   foydalaniladi?
+
+· shared_preferences kutubxonasi qanday ma'lumot turlarini qo'llab quvatlaydi?
+
+· shared_preferences kutubxonasi yordamida local xotiraga ma'lumot yozish
+
+   qanday methodlar yordamida amalga oshiriladi?
+
+· shared_preferences kutubxonasi yordamida local xotiradan ma'lumot o'qish
+
+   qanday methodlar yordamida amalga oshiriladi?
+
+· shared_preferences kutubxonasi yordamida local xotiradagi ma'lumotni
+
+   o'chirish qanday methodlar yordamida amalga oshiriladi?
+· SharedPreferences sin haqida ma'lumot bering.
+· SharedPreferencesAsync sin haqida ma'lumot bering.
+· SharedPreferencesWithCache sin haqida ma'lumot bering.
+· SharedPreferences, SharedPreferencesAsync va
+
+   SharedPreferencesWithCache bir biridan qanday farq qiladi?
+
+· Clean Architecture nima va nima uchun undan foydalanishimiz kerak?
+· Domain qatlami qanday qatlam?
+· Data qatlami qanday qatlam?
+· Presentation qatlami qanday qatlam?
+
+fi fi fi
+For self-study
+
+· SOLID tamoyillari
+· https://dev.to/harsh8088/mastering-solid-principles-in- utter-3hp7
+· https://tomicriedel.com/blog/posts/solid-principles-in- utter
+
+fl fl
+Hometask
+
+· Quyidagi har bir kutubxonad uchun quyidagilarni bajararing: CRUD, store /
+
+   read Object, store / read ObjectList
+
+  · Flutter Secure Storage
+  · Hive | Docs
+  · Isar | Docs
+Hometask
+
+· Habit Tracker (Odatlarni kuzatish) ilovasi dasturini tuzing Clean Arxitektura
+
+   yordamida. UI qismi ixtiyoriy. U quyidagi funksionallikka ega bo'lishi kerak:
+
+  · Kunlik odatlarni belgilash
+  · Progress statistikasi
+  · Shared Preferences'da ma'lumotlarni saqlash
+  · Provider orqali holatni boshqarish
+Resource
+
+· https://youtu.be/sa_U0j QII?si=QiGsmrpvtV11zP7m
+· https://docs. utter.dev/get-started/fundamentals/local-caching
+· https://habr.com/ru/articles/724706/
+· https://medium.com/@rishad2002/from-old-to-new-transform-your- utter-
+
+   storage-strategy-with-sharedpreferencesasync-and-15b500f40088
+
+· https://docs. utter.dev/app-architecture
+· https://resocoder.com/ utter-clean-architecture-tdd/
+· https://medium.com/@semihaltin99/ utter-clean-architecture-8759ad0213dd
+
+f fl l fl ff fl fl
+Q&A
+
+Thank you for your time!
+Social Media
+
+· https://t.me/nasibali_abdiyev
+· https://www.instagram.com/nasibali_abdiyev/
+· https://www.youtube.com/@NasibaliAbdiyev
+· https://www.linkedin.com/in/nasibali-abdiyev/
+· https://medium.com/@abdiyevnasibali
+Additional Learning Materials
+Supported Platform: shared_preferences
+
+· Android: SDK versiyasi 16 dan boshlab, shared_preferences Android ilovalarida muammosiz
+
+   integratsiyani ta'minlash uchun Android SharedPreferences vositasidan foydalanadi.
+
+· iOS: Plagin iOS 12.0 va undan yuqori versiyalarida ishlayotgan qurilmalarni qo'llab-
+
+   quvvatlaydi va ma'lumotlarni saqlash uchun NSUserDefaults-dan foydalanadi.
+
+· Linux: Linux'dagi Flutter ilovalari ushbu plagindan foydalanishi mumkin, ma'lumotlar
+
+   XDG_DATA_HOME katalogida saqlanadi.
+
+· macOS: macOS uchun plagin 10.14 yoki undan keyingi versiyani talab qiladi va iOS kabi
+
+   ma'lumotlarni saqlash uchun NSUserDefaults-dan foydalanadi.
+
+· Web: Plagin veb-ilovalarida ham qo'llab-quvvatlanadi, bu yerda ma'lumotlarni saqlash
+
+   uchun brauzerning LocalStorage-dan foydalanadi.
+
+· Windows: Windows'da plagin ma'lumotlarni roaming AppData katalogida saqlaydi, bu uni
+
+   turli foydalanuvchi sessiyalari orasida mavjud qiladi.
+Real World Example
+
+· Local Data Source:
+Flutter Secure Storage
+
+· Flutter secure storage - bu mobil ilovalarida max y ma'lumotlarni xavfsiz
+
+   saqlash uchun mo'ljallangan Flutter paketi. U Android va iOS platformalarida
+   operatsion tizimning maxsus xavfsiz saqlash mexanizmlaridan foydalanadi:
+
+  · Android: EncryptedSharedPreferences va Keystore System
+  · iOS: Keychain
+
+fi
+Qachon va Qayerda Ishlatiladi?
+
+· Flutter secure storage quyidagi hollarda ishlatiladi:
+  · Foydalanuvchi autenti katsiya tokenlari (JWT, OAuth)
+  · API kalitlari va max y ma'lumotlar
+  · Foydalanuvchi parollari va PIN kodlar
+  · Max y kon guratsiya ma'lumotlari
+  · To'lov tizimi ma'lumotlari
+
+fi fi fi fi
+Funksionalligi va Ishlash Prinsipi
+
+· Kutubxona asosiy 4 ta operatsiyani ta'minlaydi:
+  · Yozish (write) - ma'lumotlarni shifrlangan holda saqlash
+  · O'qish (read) - shifrlangan ma'lumotlarni o'qish
+  · O'zgartirish (modify) - mavjud ma'lumotlarni yangilash
+  · O'chirish (delete) - ma'lumotlarni xavfsiz o'chirish
+
+· Ma'lumotlar key-value juftligi ko'rinishida saqlanadi va platforma darajasida
+
+   shifrlanadi
+O'rnatish va Sozlash
+
+· pubspec.yaml fayliga qo'shish:
+
+· Kutubxonani import qilish:
+· Storage obyektini yaratish:
+· Android uchun qo'shimcha sozlamalar:
+
+· iOS uchun qo'shimcha sozlamalar talab qilinmaydi.
+Ma'lumot Saqlash
+
+· Ma'lumotlarni saqlash uchun write() metodidan foydalaniladi:
+Ma'lumot O'qish
+
+· Saqlangan ma'lumotlarni o'qish uchun read() metodi ishlatiladi:
+Ma'lumot O'zgartirish
+
+· Ma'lumotni o'zgartirish
+
+   uchun ham write()
+   metodidan foydalaniladi.
+
+· Agar berilgan kalit mavjud
+
+   bo'lsa, uning qiymati
+   yangilanadi:
+Ma'lumot O'chirish
+
+· Ma'lumotni o'chirish uchun delete() metodi ishlatiladi:
+· Har bir metodda xatoliklarni boshqarish (error handling) qo'shilganiga e'tibor
+
+   bering. Bu ishlab chiqarishda (production) muhim ahamiyatga ega.
+Bir Nechta Ma'lumot Saqlash
+
+· Ko'p ma'lumotlar bilan
+
+   ishlash uchun
+   FlutterSecureStorage
+   ning readAll() va write()
+   metodlaridan foydalanish
+   mumkin:
+Obyekt Saqlash
+
+· Obyektlarni saqlash uchun ularni avval JSON formatiga o'tkazish kerak:
+     · Obyektlar ro'yxatini saqlash
+
+         uchun ham JSON formatidan
+         foydalanamiz.
+
+     · Eslatma: Katta hajmdagi
+
+         ma'lumotlarni saqlashda
+          utter_secure_storage ning
+
+         ishlash tezligi sekinlashishi
+         mumkin, chunki u xavfsizlik
+         uchun shifrlash/deshifrlash
+         operatsiyalarini bajaradi.
+
+     · Bunday hollarda faqat eng
+
+         muhim va max y
+         ma'lumotlarni saqlash uchun
+         ishlatish tavsiya etiladi.
+
+fl fi
+
